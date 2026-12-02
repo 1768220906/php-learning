@@ -36,12 +36,22 @@ class ProductController extends Controller
         ]);
     }
 
+    public function show(int $id)
+    {
+        $product = $this->productService->getProductById($id);
+        return response()->json([
+            'code' => 200,
+            'message' => '商品详情获取成功',
+            'data' => $product,
+        ]);
+    }
+
     public function create(Request $request)
     {
         // 验证商品参数
         $validated = $request->validate([
             'category_id' => ['required', 'integer', 'exists:categories,id'],
-            'name' => ['required', 'string', 'max:50'],
+            'name' => ['required', 'string', 'max:100'],
             'price' => ['required', 'numeric', 'gt:0'],
             'stock' => ['required', 'integer', 'min:0'],
             'description' => ['nullable', 'string', 'max:255'],
@@ -68,5 +78,50 @@ class ProductController extends Controller
             'message' => '商品创建成功',
             'data' => $data,
         ], 201);
+    }
+
+    public function update(Request $request, int $id)
+    {
+        // 验证商品参数
+        $validated = $request->validate([
+            'category_id' => ['required', 'integer', 'exists:categories,id'],
+            'name' => ['required', 'string', 'max:100'],
+            'price' => ['required', 'numeric', 'gt:0'],
+            'stock' => ['required', 'integer', 'min:0'],
+            'description' => ['nullable', 'string', 'max:255'],
+        ]);
+
+        // 获取商品参数
+        $categoryId = (int) $validated['category_id'];
+        $name = $validated['name'];
+        $description = $validated['description'] ?? null;
+        $price = (float) $validated['price'];
+        $stock = (int) $validated['stock'];
+
+        // 调用 Service 更新商品
+        $data = $this->productService->updateProduct(
+            id: $id,
+            categoryId: $categoryId,
+            name: $name,
+            description: $description,
+            price: $price,
+            stock: $stock
+        );
+
+        return response()->json([
+            'code' => 200,
+            'message' => '商品更新成功',
+            'data' => $data,
+        ], 200);
+    }
+
+    public function delete(int $id)
+    {
+        $result = $this->productService->deleteProduct($id);
+        return response()->json([
+            'code' => 200,
+            'message' => '商品成功删除',
+            'data' => $result,
+        ]);
     }
 }

@@ -9,12 +9,8 @@ use Illuminate\Support\Facades\Cache;
 
 class ProductService
 {
-    /**
-     * Create a new class instance.
-     */
-    public function __construct() {}
 
-    private function refreshProductCacheVersion()
+    private function refreshProductCacheVersion(): void
     {
         // 获取当前版本号，没有则默认为 1
         $version = Cache::get('products_version', 1);
@@ -28,7 +24,7 @@ class ProductService
 
 
     // 获取商品列表
-    public function getProducts(int $page, int $perPage)
+    public function getProducts(int $page, int $perPage): array
     {
         $version = Cache::get('products_version', 1);
 
@@ -55,6 +51,12 @@ class ProductService
         return $data;
     }
 
+    // 获取单个商品
+    public function getProductById(int $id): Product
+    {
+        return Product::query()->with("category")->findOrFail($id);
+    }
+
     // 创建商品
     public function createProduct(
         int $categoryId,
@@ -62,7 +64,7 @@ class ProductService
         ?string $description,
         float $price,
         int $stock
-    ) {
+    ): Product {
         $category = Category::query()->findOrFail($categoryId);
 
         $productParams = [
@@ -85,5 +87,41 @@ class ProductService
         ]);
 
         return $product;
+    }
+
+    // 更新商品
+    public function updateProduct(
+        int $id,
+        int $categoryId,
+        string $name,
+        ?string $description,
+        float $price,
+        int $stock
+    ): Product {
+        $product = Product::query()->findOrFail($id);
+
+        $product->update([
+            "category_id" => $categoryId,
+            'name' => $name,
+            'description' => $description,
+            'price' => $price,
+            'stock' => $stock,
+        ]);
+
+        $this->refreshProductCacheVersion();
+
+        return $product;
+    }
+
+    // 删除商品
+    public function deleteProduct(int $id): bool
+    {
+        $product = Product::query()->findOrFail($id);
+
+        $product->delete();
+
+        $this->refreshProductCacheVersion();
+
+        return true;
     }
 }

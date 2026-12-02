@@ -15,7 +15,10 @@ Route::get('/categories', [CategoryController::class, 'index']);
 
 // produces
 Route::get('/products', [ProductController::class, 'index']);
+Route::get('/products/{id}', [ProductController::class, 'show']);
 Route::post('/products', [ProductController::class, 'create']);
+Route::put('/products/{id}', [ProductController::class, 'update']);
+Route::delete('/products/{id}', [ProductController::class, 'delete']);
 
 // log
 Route::get('/log-test', function () {
