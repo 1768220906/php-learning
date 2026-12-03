@@ -5,9 +5,18 @@ namespace App\Services;
 use App\Exceptions\Category\CategoryHasProductsException;
 use App\Models\Category;
 use Illuminate\Support\Facades\Log;
+use App\Services\ProductService;
 
 class CategoryService
 {
+
+    private ProductService $productService;
+
+    public function __construct(ProductService $productService)
+    {
+        $this->productService = $productService;
+    }
+
     // 获取分类列表
     public function getCategories(int $page, int $perPage): array
     {
@@ -59,6 +68,8 @@ class CategoryService
             "description" => $description,
             "is_active" => $isActive,
         ]);
+
+        $this->productService->refreshProductCacheVersion();
 
         return $category;
     }

@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Cache;
 class ProductService
 {
 
-    private function refreshProductCacheVersion(): void
+    public function refreshProductCacheVersion(): void
     {
         // 获取当前版本号，没有则默认为 1
         $version = Cache::get("products_version", 1);
