@@ -14,15 +14,15 @@ class UserController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name' => ['required', 'string', 'max:50'],
-            'age' => ['required', 'integer'],
+            "name" => ["required", "string", "max:50"],
+            "age" => ["required", "integer"],
         ]);
 
         $user = $this->userService->create($validated);
 
         return response()->json([
-            'message' => '用户信息处理成功',
-            'data' => $user,
+            "message" => "用户信息处理成功",
+            "data" => $user,
         ]);
     }
 }

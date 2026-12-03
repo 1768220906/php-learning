@@ -8,10 +8,10 @@ class HelloController extends Controller
 {
     public function index(Request $request)
     {
-        $name = $request->query('name', 'Guest');
+        $name = $request->query("name", "Guest");
 
         return response()->json([
-            'message' => 'Hello ' . $name,
+            "message" => "Hello " . $name,
         ]);
     }
 
@@ -23,8 +23,8 @@ class HelloController extends Controller
         ]);
 
         return response()->json([
-            'message' => '用户信息验证成功',
-            'data' => $validated,
+            "message" => "用户信息验证成功",
+            "data" => $validated,
         ]);
     }
 }

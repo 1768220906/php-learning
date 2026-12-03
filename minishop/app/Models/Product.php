@@ -9,11 +9,11 @@ class Product extends Model
 {
     // 批量赋值的字段，没写进 $fillable批量赋值就会自动忽略
     protected $fillable = [
-        'category_id',
-        'name',
-        'description',
-        'price',
-        'stock',
+        "category_id",
+        "name",
+        "description",
+        "price",
+        "stock",
     ];
 
     /**

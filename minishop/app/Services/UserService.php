@@ -22,8 +22,8 @@ class UserService
         }
 
         return [
-            'name' => $data['name'],
-            'age' => $data['age'],
+            "name" => $data["name"],
+            "age" => $data["age"],
         ];
     }
 }
