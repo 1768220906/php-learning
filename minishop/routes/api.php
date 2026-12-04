@@ -3,12 +3,21 @@
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\UserController;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
+use App\Http\Controllers\AuthController;
 
 // users
-Route::post("/users", [UserController::class, "store"]);
+Route::get('/user', function (Request $request) {
+  $user = $request->user();
+
+  return response()->json([
+    "code" => 200,
+    "message" => "获取当前用户成功",
+    "data" => $user,
+  ]);
+})->middleware('auth:sanctum');
 
 // categories
 Route::get("/categories", [CategoryController::class, "index"]);
@@ -23,6 +32,11 @@ Route::get("/products/{id}", [ProductController::class, "show"]);
 Route::post("/products", [ProductController::class, "create"]);
 Route::put("/products/{id}", [ProductController::class, "update"]);
 Route::delete("/products/{id}", [ProductController::class, "delete"]);
+
+// auth
+Route::post('/register', [AuthController::class, 'register']);
+Route::post('/login', [AuthController::class, 'login']);
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:sanctum');
 
 // log
 Route::get("/log-test", function () {

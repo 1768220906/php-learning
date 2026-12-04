@@ -6,6 +6,7 @@ use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Illuminate\Auth\AuthenticationException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -57,6 +58,19 @@ return Application::configure(basePath: dirname(__DIR__))
                     "message" => "请求的数据不存在",
                     "data" => null,
                 ], 404);
+            }
+        });
+
+        $exceptions->render(function (
+            AuthenticationException $e,
+            Request $request
+        ) {
+            if ($request->is("api/*")) {
+                return response()->json([
+                    "code" => 401,
+                    "message" => "未登录或登录凭证无效",
+                    "data" => null,
+                ], 401);
             }
         });
 
